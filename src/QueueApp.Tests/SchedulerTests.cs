@@ -1,3 +1,5 @@
+using System.Timers;
+
 namespace QueueApp.Tests;
 
 public class SchedulerTests
@@ -60,5 +62,17 @@ public class SchedulerTests
         // Act
         bool result = rules.IsValidSlot(1, 940);
         Assert.True(result);
+    }
+    [Fact]
+    public void GetTimeText_ShowsHoursAndMinutes()
+    {
+        var appointment = new Appointment(1, 1, 1, 593);
+
+        string result = appointment.GetTimeText();
+
+        Assert.Equal("09:53", result);
+
+        // Assert
+        Assert.Equal("09:53", result);
     }
 }
