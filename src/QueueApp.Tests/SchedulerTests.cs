@@ -75,4 +75,18 @@ public class SchedulerTests
         // Assert
         Assert.Equal("09:53", result);
     }
+    [Theory]
+    [InlineData(2000, 0)]
+    [InlineData(1440, 0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
+    public void CalculateFee_Tests(int minutesBefore, int expected)
+    {
+        var policy = new CancellationPolicy();
+
+        int actual = policy.CalculateFee(minutesBefore);
+
+        Assert.Equal(expected, actual);
+    }
 }
