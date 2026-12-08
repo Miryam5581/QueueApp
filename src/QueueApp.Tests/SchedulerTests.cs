@@ -89,4 +89,19 @@ public class SchedulerTests
 
         Assert.Equal(expected, actual);
     }
+
+    [Fact]
+
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        var scheduler = new Scheduler();
+
+        scheduler.Book(8, 1, 1, 540);
+        scheduler.SetNow(1, 720);
+
+        scheduler.Book(8, 1, 3, 480);
+        var result = scheduler.Book(8, 2, 3, 500);
+
+        Assert.Equal(BookingResult.Booked, result);
+    }
 }
